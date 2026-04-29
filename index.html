@@ -1,0 +1,431 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+  body { background: #fff; }
+  .page { display: none; min-height: 500px; padding: 2rem; text-align: center; flex-direction: column; align-items: center; justify-content: center; }
+  .page.active { display: flex; }
+  .big-emoji { font-size: 64px; margin-bottom: 1rem; }
+  .title { font-size: 28px; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; line-height: 1.3; }
+  .subtitle { font-size: 16px; color: #555; margin-bottom: 2rem; line-height: 1.6; }
+  .meme-box { background: #f7f7f7; border: 2px dashed #ccc; border-radius: 12px; padding: 1rem 1.5rem; margin: 1rem auto; max-width: 480px; font-size: 15px; color: #333; line-height: 1.7; }
+  .meme-text { font-size: 18px; font-weight: 700; color: #d63031; font-style: italic; margin: 0.5rem 0; }
+  .btn-yes { background: #00b894; color: white; border: none; padding: 14px 40px; border-radius: 50px; font-size: 18px; font-weight: 700; cursor: pointer; transition: transform 0.15s; }
+  .btn-yes:hover { transform: scale(1.05); }
+  .btn-no { background: #ff7675; color: white; border: none; padding: 14px 40px; border-radius: 50px; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.1s; }
+  .btn-row { display: flex; gap: 1.5rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
+  .name-input { padding: 12px 20px; border: 2px solid #ccc; border-radius: 50px; font-size: 16px; width: 260px; outline: none; text-align: center; }
+  .name-input:focus { border-color: #6c5ce7; }
+  .btn-continue { background: #6c5ce7; color: white; border: none; padding: 13px 36px; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 1rem; transition: transform 0.15s; }
+  .btn-continue:hover { transform: scale(1.04); }
+  .personal-card { background: white; border: 2px solid #e0e0e0; border-radius: 16px; padding: 1.5rem 2rem; max-width: 540px; margin: 1rem auto; text-align: left; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .tag { display: inline-block; background: #ffeaa7; color: #6d4c00; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 0.8rem; letter-spacing: 0.5px; }
+  .msg-line { font-size: 15px; color: #333; margin: 0.5rem 0; line-height: 1.7; }
+  .bold { font-weight: 700; }
+  .red { color: #d63031; }
+  .purple { color: #6c5ce7; }
+  .green { color: #00b894; }
+  .common-box { background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%); border-radius: 16px; padding: 1.5rem 2rem; max-width: 520px; margin: 1rem auto; }
+  .heart { color: #e84393; font-size: 22px; }
+  .divider { width: 60px; height: 3px; background: #e0e0e0; border-radius: 2px; margin: 1.2rem auto; }
+  .meme-img-placeholder { width: 180px; height: 140px; background: #f0f0f0; border: 2px dashed #bbb; border-radius: 8px; margin: 1rem auto; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #999; font-size: 13px; }
+  .sticker { font-size: 40px; margin: 0.3rem; }
+  .champaklal { background: #fff3e0; border: 3px solid #ff9800; border-radius: 12px; padding: 1rem; margin: 1rem auto; max-width: 420px; }
+  .champ-face { font-size: 80px; line-height: 1; }
+  .champ-text { font-size: 16px; color: #e65100; font-weight: 700; margin-top: 0.5rem; }
+  .unknown-box { background: #f8f8f8; border-radius: 12px; padding: 2rem; max-width: 440px; margin: 0 auto; }
+  select { padding: 10px 16px; border: 2px solid #ccc; border-radius: 50px; font-size: 15px; margin-top: 0.5rem; outline: none; }
+  .nav-back { font-size: 13px; color: #aaa; cursor: pointer; margin-top: 1.5rem; text-decoration: underline; }
+  .nav-back:hover { color: #6c5ce7; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .bounce { animation: bounce 0.7s infinite; }
+  @keyframes wiggle { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+  .slide {
+  display: none;
+  width: 100%;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  border-radius: 16px;
+}
+</style>
+
+<div id="pg-open" class="page active">
+  <div class="big-emoji bounce"></div>
+  <div class="title">Ek important sawaal hai janab...</div>
+  <div class="subtitle">Please answer honestly.<br><span style="font-size:13px;color:#aaa;">(no pressure, totally no pressure at all)</span></div>
+  <div class="meme-box">
+    <div style="font-size:15px;color:#555;">Did Paridhi make your life at Billcut</div>
+    <div class="meme-text">significantly more chaotic AND better?</div>
+    <div style="font-size:13px;color:#aaa;margin-top:0.5rem;">Think carefully. Your answer has consequences.</div>
+  </div>
+  <div class="btn-row" style="margin-top:1.5rem;">
+    <button class="btn-yes" onclick="goToName()">YES obviously 🎉</button>
+    <button class="btn-no" id="noBtn" onclick="runAway(event)">No 🙅</button>
+  </div>
+  <div id="no-msg" style="font-size:13px;color:#e17055;margin-top:1rem;display:none;">Bhai/Behn... really? Ek baar aur soch lo.</div>
+</div>
+
+<div id="pg-name" class="page">
+  <div class="big-emoji">✍️</div>
+  <div class="title">Good choice. Smart person.</div>
+  <div class="subtitle">Apna naam likho…<br>baaki ka kaam main kar lungi. 😌</div>
+
+  <input 
+    class="name-input" 
+    id="nameInput" 
+    type="text" 
+    placeholder="Enter your name..." 
+  />
+
+  <button class="btn-continue" onclick="showPersonal()">Aage badho →</button>
+</div>
+
+<div id="pg-personal" class="page"></div>
+
+<div id="pg-common" class="page">
+  <div class="big-emoji">🙂</div>
+  <div class="title">Bas itna hi.</div>
+
+  <div style="max-width:500px;text-align:left;margin:1rem auto;">
+    <p class="msg-line">Ok so finally…</p>
+    <p class="msg-line" style="margin-top:0.6rem;">we have come to the end.</p>
+    <p class="msg-line" style="margin-top:0.6rem;">
+      I would like to express my thankfulness to all of you  
+      for supporting me throughout this journey  
+      and giving me some nice experiences.
+    </p>
+    <p class="msg-line" style="margin-top:0.8rem;">
+      That’s it from me. Good experience. Good people. Would recommend. 😌
+    </p>
+  </div>
+
+  <div style="margin-top:2rem; position:relative; max-width:320px; margin-left:auto; margin-right:auto;">
+
+  <button onclick="prevSlide()" 
+    style="position:absolute; left:-50px; top:50%; transform:translateY(-50%);
+    background:#fff; border:none; font-size:24px; cursor:pointer;">⬅️</button>
+
+  <div id="carousel" style="overflow:hidden; border-radius:16px;">
+
+    <div class="slide"><img src="meme1.jpeg" /></div>
+    <div class="slide"><img src="meme2.jpeg" /></div>
+    <div class="slide"><img src="meme3.jpeg" /></div>
+    <div class="slide"><img src="meme4.jpeg" /></div>
+    <div class="slide"><img src="meme5.jpeg" /></div>
+    <div class="slide"><img src="meme6.jpeg" /></div>
+
+    <div class="slide">
+      <video autoplay loop muted playsinline style="width:100%; border-radius:16px;">
+        <source src="gif.mp4" type="video/mp4">
+      </video>
+    </div>
+
+  </div>
+
+  <button onclick="nextSlide()" 
+    style="position:absolute; right:-50px; top:50%; transform:translateY(-50%);
+    background:#fff; border:none; font-size:24px; cursor:pointer;">➡️</button>
+
+</div>
+
+<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+  <div class="divider"></div>
+
+  <div style="margin-top:1rem;font-size:18px;">
+    Thanks for everything.
+  </div>
+
+  <div style="font-size:14px;color:#aaa;margin-top:0.5rem;">
+    — Paridhi<br>
+    The digital marketing intern finally signing off!!!!
+  </div>
+</div>
+
+<script>
+let noMoves = 0;
+function runAway(e) {
+  noMoves++;
+  const btn = document.getElementById('noBtn');
+  const msg = document.getElementById('no-msg');
+  msg.style.display = 'block';
+  if (noMoves >= 4) {
+    btn.style.display = 'none';
+    msg.textContent = 'No button has left the chat. Please click YES. 🫡';
+    return;
+  }
+  const vw = window.innerWidth || 600;
+  const vh = 400;
+  const x = Math.random() * (vw - 120);
+  const y = Math.random() * (vh - 60);
+  btn.style.position = 'fixed';
+  btn.style.left = Math.min(x, vw - 140) + 'px';
+  btn.style.top = Math.min(y, vh - 70) + 'px';
+  btn.style.zIndex = '9999';
+  const msgs = ['Pakad ke dekho!😏','Nahi milega 😂','Tumse na ho payega','OKAY BYE 👋'];
+  msg.textContent = msgs[Math.min(noMoves-1, 3)];
+}
+function goToName() {
+  document.getElementById('noBtn').style.position = '';
+  show('pg-name');
+}
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showPersonal() {
+  const name = document.getElementById('nameInput').value.trim();
+  const lower = name.toLowerCase();
+
+  let who = '';
+
+  if (lower.includes('raza')) who = 'raza';
+  else if (lower.includes('gaursha')) who = 'gaursha';
+  else if (lower.includes('riya')) who = 'riya';
+  else if (lower.includes('vani')) who = 'vani';
+  else if (lower.includes('vivek')) who = 'vivek';
+  else if (lower.includes('prithvi') || lower.includes('prithviraj')) who = 'prithvi';
+  else if (lower.includes('vgrip')) who = 'vgrip';
+  else who = 'special';
+
+  const pg = document.getElementById('pg-personal');
+  pg.innerHTML = getPersonalContent(name, who);
+  show('pg-personal');
+}
+function goCommon() { show('pg-common'); }
+
+function getPersonalContent(name, who) {
+  const backBtn = `<div class="nav-back" onclick="goCommon()">Skip to common message →</div>`;
+  if (who === 'raza') return `
+    <div class="big-emoji">🎨</div>
+    <div class="title">For Raza Sir<br><span style="font-size:16px;color:#888;">(aka Rosa, unfortunately)</span></div>
+    <div class="tag">To: Raza</div>
+
+    <div class="personal-card">
+
+    <div class="msg-line">
+    <span class="bold">Naa kare janab, naa kara kare.</span><br>
+    Itna pareshan karna theek nahi hota… kabhi na kabhi hisaab hota hi hai. 😌
+    </div>
+
+    <div class="msg-line">
+    Somehow I started calling you Rosa… and then refused to stop. Zero regrets. 🌹
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="meme-box">
+    <div style="font-size:13px;color:#888;">Me, at 3pm, out of nowhere:</div>
+    <div class="meme-text">"Raza sir ek quick question—"</div>
+    <div style="font-size:13px;color:#888;">*completely unrelated question*</div>
+    </div>
+
+    <div class="meme-box">
+    <div class="meme-text">"Raza when Paridhi calls him Rosa for the 5th time:"</div>
+    😑➡️😌➡️😂
+    </div>
+
+    <div class="msg-line">
+    Also… thank you for my first ever Eidi. ✨✨
+    </div>
+
+    </div>
+    ${backBtn}`;
+
+  if (who === 'gaursha') return `
+    <div class="big-emoji">🌸</div>
+    <div class="title"><span class="green">${name}</span> — Billcut ki<br>sabse patient insaan</div>
+    <div class="tag">To: Gaursha — HR, therapist, crisis hotline, all in one</div>
+    <div class="personal-card">
+      <div class="msg-line">From existential crisis wale phase → HR wale phase → "not HR" wale phase... aapne full character arc complete ki aur hum sabne front row se dekhi. 🎭</div>
+      <div class="meme-img-placeholder">
+        <img src="george.jpg" style="width:100%;border-radius:8px;" />
+      </div>
+      <div class="msg-line" style="margin-top:0.8rem;">And then there was THE bit. Every leave, every WFH, every "kal se pakka office" — aur phir Gaursha: <span class="bold">"Dekh, tereko itni easily chutti mil gayi."</span></div>
+      <div class="meme-box" style="margin:0.8rem 0;background:#e8f5e9;border-color:#a5d6a7;">
+        <div style="font-size:13px;color:#555;">Me, every single time, without fail:</div>
+        <div class="meme-text" style="color:#2e7d32;font-size:22px;">I AM GRATEFUL. 🙌</div>
+        <div style="font-size:12px;color:#888;margin-top:0.3rem;">*both of us start laughing*<br>*nothing has changed, another leave incoming*</div>
+      </div>
+      <div class="msg-line">Thank you for being the soft corner everyone needed. You didn't just do HR, you actually listened. Honestly… elite behaviour. </div>
+    </div>
+    ${backBtn}`;
+
+  if (who === 'riya') return `
+    <div class="big-emoji">📱</div>
+    <div class="title">Office <span class="red">ki dukhi</span><br>aatma </div>
+    <div class="tag">To: Riya — sibling, spirit animal, human meme</div>
+    <div class="personal-card">
+      <div class="msg-line">You are my spirit animal. I don't make the rules. I just observe them and roast you accordingly. 🦁</div>
+      <div class="meme-box" style="margin:0.8rem 0;">
+        <div style="font-size:13px;color:#888;">Raza on Riya's "walls and boundaries":</div>
+        <div class="meme-text">"Woh walls adhi tooti hui hain... ya ched hai unme?" 🧱💀</div>
+        <div style="font-size:13px;color:#888;margin-top:0.4rem;">Me: *dies laughing* Also me: *agrees completely*</div>
+      </div>
+      <div class="msg-line" style="margin-top:0.8rem;">Behn, apni walls fix karo. Cement laao. Architect hire karo. I say this with full sibling energy and zero judgement. (Okay maybe 10% judgement.) 🧱❤️</div>
+      <div class="msg-line" style="margin-top:0.8rem;">I picked on you a lot. You survived. That means you're strong. Or just used to me. Either way — izzat hai. 🫡</div>
+      <div class="meme-img-placeholder">
+        <img src="frenemies.jpg" style="width:100%;border-radius:8px;" />
+      </div>
+      <div class="msg-line">Genuinely — some of the best moments at Billcut were with you.🫂</div>
+    </div>
+    ${backBtn}`;
+
+  if (who === 'vani') return `
+    <div class="big-emoji">✨</div>
+    <div class="title">Behn <span class="purple">${name}</span>,<br>ek zaruri baat</div>
+    <div class="tag">To: Vani — fellow intern, aura enthusiast</div>
+    <div class="personal-card">
+      <div class="msg-line">Tumne ek baar kaha tha — <span class="bold red">"mere aura ka laura ho gaya."</span></div>
+      <div class="meme-box" style="margin:0.8rem 0;">
+        <div class="meme-text" style="font-size:16px;color:#6c5ce7;">And I have been thinking about this statement for WEEKS.</div>
+        <div style="font-size:28px;margin-top:0.3rem;">🤌🧠💀</div>
+      </div>
+      <div class="msg-line" style="margin-top:0.8rem;">So officially, on this farewell website, I am issuing the following important advice:</div>
+      <div class="meme-box" style="background:#f3e5f5;border-color:#ce93d8;margin:0.8rem 0;">
+        <div class="meme-text" style="color:#4a148c;font-size:17px;">"Behn, APNE aura ka laura ni krna —<br>DOOSRON ka kro!" 💅</div>
+        <div style="font-size:13px;color:#888;margin-top:0.4rem;">Protect your energy. Expand their confusion. That's the glow-up. ✨</div>
+      </div>
+      <div class="msg-line">Intern life is rough but we survived it together. Ab dono apni apni aura lete chalte hain — intact, unbothered, absolutely thriving. 🌸</div>
+      <div class="meme-box" style="margin-top:0.8rem;">
+        <div style="font-size:26px;">👯</div>
+        <div class="meme-text" style="color:#333;font-size:14px;">Two interns. One chaotic startup. Zero regrets. Many learnings.</div>
+      </div>
+    </div>
+    ${backBtn}`;
+
+  if (who === 'vivek') return `
+    <div class="big-emoji">☕</div>
+    <div class="title">Vivek <span class="red">Bhaiya</span>...<br>hum bhule nahi hain</div>
+    <div class="tag">To: Vivek Bhaiya — Office ke silent MVP (aur coffee ke certified legend)</div>
+    <div class="personal-card">
+      <div class="msg-line">Bhaiya, ek baat clear karni thi.</div>
+      <div class="meme-box" style="margin:0.8rem 0;background:#fff3e0;border-color:#ffcc80;">
+        <div style="font-size:13px;color:#888;">Timeline of events:</div>
+        <div class="meme-text" style="color:#e65100;">Day 1 of promise: "Haan, coffee pilaaunga" ✅</div>
+        <div class="meme-text" style="color:#e65100;">Day 2: *Vivek Bhaiya has left the building for 1 month* 🚪💨</div>
+        <div style="font-size:24px;margin-top:0.4rem;">😐</div>
+      </div>
+      <div class="msg-line" style="margin-top:0.8rem;">Bhaiya, aapne nahi pilayi. Maine count rakha. <span class="bold">1 coffee. Outstanding. Unpaid. Undelivered.</span> History ke books mein darz ho gaya. ☕📖</div>
+      <div class="meme-box" style="margin:0.8rem 0;">
+        <div class="meme-text" style="font-size:15px;">"Vivek bhaiya aapne nahi pilayi coffee" 😤</div>
+        <div style="font-size:13px;color:#aaa;margin-top:0.3rem;">— Me, every time I saw him after he came back</div>
+      </div>
+      <div class="msg-line">Par seriously bhaiya — thank you. For everything you do behind the scenes that nobody notices. thank you for the best coffee in the world!!!! ☕🔥 (still waiting for one more 👀)</div>
+    </div>
+    ${backBtn}`;
+
+  if (who === 'prithvi') return `
+    <div class="big-emoji">♟️</div>
+    <div class="title"><span class="purple">${name}</span> sir —<br>the mentor, the strategist</div>
+    <div class="tag">To: Prithvi / Prithviraj — Mentor, Chess Player, Chaos Manager</div>
+    <div class="personal-card">
+      <div class="msg-line">
+        <span class="bold">Prithvi sir:</span> *makes one small change*<br>
+        <b>Entire plan</b>: rethought, restructured, suddenly makes sense.
+      </div>
+
+      <div class="meme-img-placeholder">
+        <img src="very-smart.jpg" style="width:100%;border-radius:8px;" />
+      </div>
+
+      <div class="msg-line" style="margin-top:0.8rem;">
+        Always calm. Always sorted. Always a few steps ahead —  
+        while the rest of us are still figuring out what’s happening.
+      </div>
+
+      <div class="msg-line" style="margin-top:0.8rem;">
+        Also thank you for answering my completely random, zero-context questions  
+        like they were valid questions.
+      </div>
+
+      <div class="msg-line" style="margin-top:0.8rem;">
+        Learned a lot. Tried to keep up. Sometimes succeeded. 😌
+      </div>
+
+    </div>
+    ${backBtn}`;
+
+  if (who === 'vgrip') return `
+    <div class="big-emoji">🫂</div>
+    <div class="title">VGRIP GANG<br><span style="font-size:18px;color:#888;">the most chaotic group chat in history</span></div>
+    <div class="tag">To: Vani, Gaursha, Raza, Ishita, Paridhi — The VGRIP Avengers</div>
+    <div class="champaklal">
+      <img src="champak.jpg" style="width:100%;border-radius:8px;" />
+    </div>
+    <div class="personal-card" style="margin-top:1rem;">
+      <div class="msg-line">VGRIP — a group born not out of a formal meeting, but out of the beautiful chaos of just... existing at the same startup at the same time. 🫡</div>
+      <div class="meme-box" style="margin:0.8rem 0;">
+        <div class="meme-text" style="font-size:15px;">Vani + Gaursha + Raza + Ishita + Paridhi</div>
+        <div style="font-size:13px;color:#888;margin-top:0.3rem;">= one group that Champaklal would absolutely NOT approve of 💀</div>
+      </div>
+      <div style="font-size:28px;margin:0.8rem 0;">👴➡️😤 "Yeh log sudhrenge nahi!"</div>
+      <div class="msg-line">The memes. The rants. The "guys dekho yeh" at 11pm. The absolutely unhinged conversations that made work feel less like work. That was VGRIP. That was us. 💚</div>
+      <div class="meme-box" style="background:#fff8e1;border-color:#ffe082;margin-top:0.8rem;">
+        <div class="meme-text" style="color:#f57f17;">Champaklal ki nazar mein hum:</div>
+        <div style="font-size:24px;margin:0.3rem;">😩😤🙅</div>
+        <div class="meme-text" style="color:#f57f17;">Hamare nazar mein hum:</div>
+        <div style="font-size:24px;margin:0.3rem;">😎🫂🔥</div>
+      </div>
+    </div>
+    ${backBtn}`;
+
+ if (who === 'special') return `
+  <div class="big-emoji">✨</div>
+  <div class="title">Special Thanks</div>
+
+  <div class="personal-card">
+
+    <div class="msg-line">
+    To the entire Billcut team — thank you for making this experience genuinely worth it.
+    </div>
+
+    <div class="msg-line" style="margin-top:0.8rem;">
+    And special mention to <span class="bold">Pragya ma’am</span>,  
+    <span class="bold">Ishita</span> and <span class="bold">Shreya</span> —  
+    for being a great part of this journey.
+    </div>
+
+    <div class="msg-line" style="margin-top:0.8rem;">
+    Good people. Good environment. Solid experience. 🙌
+    </div>
+
+  </div>
+  ${backBtn}`;
+}
+// ===== CAROUSEL CODE =====
+let currentSlide = 0;
+const slides = document.getElementsByClassName('slide');
+
+function showSlide(index) {
+  if (index >= slides.length) currentSlide = 0;
+  else if (index < 0) currentSlide = slides.length - 1;
+  else currentSlide = index;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].classList.remove('active');
+  }
+
+  if (slides.length > 0) {
+    slides[currentSlide].classList.add('active');
+  }
+}
+
+function nextSlide() {
+  showSlide(currentSlide + 1);
+}
+
+function prevSlide() {
+  showSlide(currentSlide - 1);
+}
+
+// initialize AFTER page loads
+window.onload = function() {
+  showSlide(0);
+};
+</script>
